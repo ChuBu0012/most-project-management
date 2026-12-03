@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Inter, Geist_Mono } from "next/font/google";
 import { Providers } from "@/components/providers";
 import "./globals.css";
@@ -14,8 +14,20 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Project Catalog — Personal Context Hub",
-  description: "Single-owner catalog for tracking personal projects, links, handoff notes, and next actions.",
+  title: "Project Catalog",
+  description: "Personal Project Catalog & Context Hub",
+  appleWebApp: {
+    capable: true,
+    statusBarStyle: "black-translucent",
+    title: "Catalog",
+  },
+};
+
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#fbfafb" },
+    { media: "(prefers-color-scheme: dark)", color: "#1a121a" },
+  ],
 };
 
 export default function RootLayout({

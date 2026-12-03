@@ -40,6 +40,10 @@ export function Providers({ children }: { children: React.ReactNode }) {
     const initial: Theme = saved ?? (prefersDark ? "dark" : "light");
     setTheme(initial);
     document.documentElement.classList.toggle("dark", initial === "dark");
+
+    if ("serviceWorker" in navigator && process.env.NODE_ENV === "production") {
+      navigator.serviceWorker.register("/sw.js").catch(() => {});
+    }
   }, []);
 
   const toggleTheme = () => {
