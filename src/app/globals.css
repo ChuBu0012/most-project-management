@@ -1,0 +1,110 @@
+@import "tailwindcss";
+@import "../styles/tokens.css";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  html {
+    background-color: var(--surface-canvas);
+    color: var(--text-primary);
+    font-family: var(--font-inter), -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  }
+
+  code, pre, kbd {
+    font-family: var(--font-geist-mono), ui-monospace, Menlo, Monaco, Consolas, monospace;
+  }
+}
+
+/* 1. Aurora Light-Ray Hero (.ray) from DESIGN.md */
+.ray {
+  --stripes: repeating-linear-gradient(
+    100deg,
+    #fff 0%, #fff 7%,
+    transparent 10%, transparent 12%,
+    #fff 16%
+  );
+  --stripesDark: repeating-linear-gradient(
+    100deg,
+    #000 0%, #000 7%,
+    transparent 10%, transparent 12%,
+    #000 16%
+  );
+  --rainbow: repeating-linear-gradient(
+    100deg,
+    #60a5fa 10%, #e879f9 16%, #5eead4 22%, #60a5fa 30%
+  );
+  background-image: var(--stripes), var(--rainbow);
+  background-size: 300%, 200%;
+  background-position: 50% 50%, 50% 50%;
+  filter: invert(100%);
+  mask-image: radial-gradient(ellipse at 100% 0%, black 40%, transparent 70%);
+  pointer-events: none;
+}
+
+.ray::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: var(--stripes), var(--rainbow);
+  background-size: 200%, 100%;
+  mix-blend-mode: difference;
+  animation: ray-move 90s linear infinite;
+}
+
+.dark .ray {
+  background-image: var(--stripesDark), var(--rainbow);
+  filter: opacity(50%) saturate(200%);
+}
+
+@keyframes ray-move {
+  0% { background-position: 50% 50%, 50% 50%; }
+  100% { background-position: 350% 50%, 350% 50%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ray::after {
+    animation: none;
+  }
+}
+
+/* 2. Multi-Layer Mesh Radial Glow */
+.mesh-glow {
+  background-image:
+    radial-gradient(at 29% 66%, #4c7fff24 0, transparent 55%),
+    radial-gradient(at 47% 51%, #61b0ff4a 0, transparent 50%),
+    radial-gradient(at 34% 34%, #bdbdff59 0, transparent 55%),
+    radial-gradient(at 74% 32%, #d580ff42 0, transparent 50%),
+    radial-gradient(at 57% 66%, #ffb58a30 0, transparent 55%),
+    radial-gradient(at 59% 10%, #ff85a72b 0, transparent 50%);
+  pointer-events: none;
+}
+
+/* 3. Tactile .clicky micro-interaction */
+.clicky {
+  transition: transform 150ms cubic-bezier(0.4, 0, 0.2, 1), background-color 150ms ease, border-color 150ms ease, opacity 150ms ease;
+}
+.clicky:hover,
+.clicky:focus-visible {
+  transform: scale(1.03);
+}
+.clicky:active {
+  transform: scale(0.98);
+}
+
+/* 4. OKLCH Gradient Text */
+.text-gradient {
+  display: inline-block;
+  color: transparent;
+  background-image: linear-gradient(to bottom right in oklab, var(--from, #fb7185), var(--to, #f472b6));
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+/* 5. Spring-in popovers & dialogs */
+@keyframes spring-in {
+  0% { opacity: 0; transform: scale(0.95) translateY(8px); }
+  100% { opacity: 1; transform: scale(1) translateY(0); }
+}
+.spring-in {
+  animation: spring-in 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
